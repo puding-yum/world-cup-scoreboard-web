@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-app: #0c120e;
+  --color-panel: #121a14;
+  --color-ink: #edebe0;
+  --color-ink-secondary: #b8bfb4;
+  --color-ink-muted: #8b9489;
+  --color-ink-faint: #77816f;
+  --color-dash: #39453c;
+  --color-vs: #59645b;
+  --color-accent: #45d483;
+  --color-gold: #d9b453;
+  --color-bronze: #b08d57;
+  --color-card-yellow: #e8c547;
+  --color-card-red: #e0554a;
+
+  --color-line: rgb(237 235 224 / 0.1);
+  --color-line-soft: rgb(237 235 224 / 0.08);
+  --color-line-flag: rgb(237 235 224 / 0.25);
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-score: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-chivo-mono), ui-monospace, monospace;
+
+  --radius-panel: 14px;
+  --radius-hero: 18px;
+  --radius-cell: 10px;
+  --radius-tile: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-app);
+  background-image: radial-gradient(
+    1200px 500px at 50% -100px,
+    rgb(69 212 131 / 0.07),
+    transparent
+  );
+  background-repeat: no-repeat;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Repeated design primitives. Kept here rather than as inline utility soup
+   because the handoff specifies them as one look reused across every page. */
+@layer components {
+  .panel {
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+
+  /* Hover affordance shared by every clickable card/row/cell. */
+  .hoverable {
+    transition: border-color 0.15s;
+  }
+  .hoverable:hover {
+    border-color: rgb(69 212 131 / 0.5);
+  }
+
+  .hero {
+    background-image: linear-gradient(165deg, #14241b, #0e1712);
+    border: 1px solid rgb(69 212 131 / 0.3);
+    border-radius: var(--radius-hero);
+  }
+  a.hero:hover {
+    border-color: rgb(69 212 131 / 0.65);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--color-ink-secondary);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    animation: pulse-dot 1.6s infinite;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  /* Still scrollable, just without the overlay bar. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .empty-state {
+    border: 1.5px dashed rgb(237 235 224 / 0.15);
+    border-radius: var(--radius-panel);
+    padding: 28px 20px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--color-ink-faint);
+  }
 }
